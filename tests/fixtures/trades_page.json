@@ -1,0 +1,65 @@
+{
+  "cursor": "EhIKEAcomrNoKaKQgdgSCmb5FpkaDAjr65LZBhDQrsTSAQ",
+  "trades": [
+    {
+      "count_fp": "10.74",
+      "created_time": "2026-12-18T04:26:21.074574Z",
+      "is_block_trade": false,
+      "no_price_dollars": "0.0100",
+      "taker_book_side": "ask",
+      "taker_outcome_side": "no",
+      "taker_side": "no",
+      "ticker": "KXNFLGAME-26DEC17SFLAC-SF",
+      "trade_id": "07289ab3-88e9-a4f0-9af9-9c8505ba2f1d",
+      "yes_price_dollars": "0.9900"
+    },
+    {
+      "count_fp": "130.23",
+      "created_time": "2026-12-18T04:26:20.913619Z",
+      "is_block_trade": false,
+      "no_price_dollars": "0.0100",
+      "taker_book_side": "ask",
+      "taker_outcome_side": "no",
+      "taker_side": "no",
+      "ticker": "KXNFLGAME-26DEC17SFLAC-SF",
+      "trade_id": "07289ab3-9849-9580-06c7-4f8b274c2be9",
+      "yes_price_dollars": "0.9900"
+    },
+    {
+      "count_fp": "673.22",
+      "created_time": "2026-12-18T04:26:20.465077Z",
+      "is_block_trade": false,
+      "no_price_dollars": "0.0100",
+      "taker_book_side": "ask",
+      "taker_outcome_side": "no",
+      "taker_side": "no",
+      "ticker": "KXNFLGAME-26DEC17SFLAC-SF",
+      "trade_id": "07289ab3-9849-abd4-4347-3e32a502be31",
+      "yes_price_dollars": "0.9900"
+    },
+    {
+      "count_fp": "10.28",
+      "created_time": "2026-12-18T04:26:19.484034Z",
+      "is_block_trade": false,
+      "no_price_dollars": "0.0100",
+      "taker_book_side": "ask",
+      "taker_outcome_side": "no",
+      "taker_side": "no",
+      "ticker": "KXNFLGAME-26DEC17SFLAC-SF",
+      "trade_id": "07289ab3-6829-9edc-b00d-7b77446b6875",
+      "yes_price_dollars": "0.9900"
+    },
+    {
+      "count_fp": "43.05",
+      "created_time": "2026-12-18T04:26:19.441522Z",
+      "is_block_trade": false,
+      "no_price_dollars": "0.0100",
+      "taker_book_side": "ask",
+      "taker_outcome_side": "no",
+      "taker_side": "no",
+      "ticker": "KXNFLGAME-26DEC17SFLAC-SF",
+      "trade_id": "07289ab3-6829-a290-81d8-120a66f91699",
+      "yes_price_dollars": "0.9900"
+    }
+  ]
+}
