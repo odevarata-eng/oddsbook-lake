@@ -1,6 +1,6 @@
 # OddsBook Lake - data-quality report
 
-- **Run:** 2026-12-19 07:26:31 UTC
+- **Run:** 2026-12-19 07:28:46 UTC
 - **Data window:** season 2026, weeks 1-14 (trades: week 14)
 - **Games:** 208 completed matched games (208 REG games in those weeks in nflverse)
 - **Markets:** 416  |  **Minute bars:** 1,152,120  |  **Trades:** 1,687,904 (30 markets)

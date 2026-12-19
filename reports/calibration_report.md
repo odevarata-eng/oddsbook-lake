@@ -1,6 +1,6 @@
 # OddsBook Lake - Kalshi vs Vegas calibration
 
-- **Run:** 2026-12-19 07:26:31 UTC
+- **Run:** 2026-12-19 07:29:00 UTC
 - **Data:** season 2026, weeks 1-14; 207 decisive matched games (tie excluded: `2026_05_NYG_WAS` (tie 27-27: no winner to score a forecast against)).
 - **Question:** how well do Kalshi prices before kickoff predict who wins, compared with the de-vigged Vegas closing moneyline?
 
