@@ -35,5 +35,10 @@ def test_cli_has_subcommand(cmd):
 
 
 def test_stub_subcommand_exits_nonzero(capsys):
-    assert cli.main(["ingest"]) == 2
+    assert cli.main(["clean"]) == 2
     assert "not implemented" in capsys.readouterr().err
+
+
+def test_ingest_without_source_exits_nonzero(capsys):
+    assert cli.main(["ingest"]) == 2
+    assert "choose a source" in capsys.readouterr().err

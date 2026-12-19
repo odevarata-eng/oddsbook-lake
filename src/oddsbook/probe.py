@@ -8,9 +8,7 @@ from __future__ import annotations
 
 import email.utils
 import json
-import os
 import random
-import ssl
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -19,6 +17,8 @@ from typing import Any
 
 import httpx
 import yaml
+
+from oddsbook.netenv import http_env_kwargs
 
 MIN_INTERVAL_S = 0.6
 MAX_ATTEMPTS = 6
@@ -78,32 +78,6 @@ def _retry_after_seconds(value: str | None) -> float | None:
     return max(0.0, dt.timestamp() - time.time())
 
 
-def _env(*names: str) -> str | None:
-    for n in names:
-        if os.environ.get(n):
-            return os.environ[n]
-    return None
-
-
-def _http_env_kwargs(base_url: str) -> dict[str, Any]:
-    """Proxy/CA settings from the environment, without httpx's ``trust_env``.
-
-    httpx's NO_PROXY parser crashes on bare IPv6 entries such as ``::1``, so we resolve the
-    proxy ourselves: HTTPS_PROXY/ALL_PROXY, skipped when the host is listed in NO_PROXY.
-    """
-    host = httpx.URL(base_url).host
-    no_proxy = [h.strip().lstrip(".") for h in (_env("NO_PROXY", "no_proxy") or "").split(",")]
-    bypass = "*" in no_proxy or any(h and (host == h or host.endswith("." + h)) for h in no_proxy)
-    kwargs: dict[str, Any] = {"trust_env": False}
-    proxy = None if bypass else _env("HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy")
-    if proxy:
-        kwargs["proxy"] = proxy
-    ca = _env("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE")
-    if ca and Path(ca).is_file():
-        kwargs["verify"] = ssl.create_default_context(cafile=ca)
-    return kwargs
-
-
 class PacedClient:
     """GET-only client: >= min_interval between requests, exponential backoff on 429/5xx."""
 
@@ -114,7 +88,7 @@ class PacedClient:
             base_url=base_url.rstrip("/"),
             timeout=30.0,
             headers={"Accept": "application/json", "User-Agent": "oddsbook-probe/0.1"},
-            **_http_env_kwargs(base_url),
+            **http_env_kwargs(base_url),
         )
 
     def close(self) -> None:

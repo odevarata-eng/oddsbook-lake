@@ -8,11 +8,22 @@ weeks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 trades_weeks: [14]
 bar_window_hours: 60
 
+paths:
+  lake_root: data
+  ingest_log: data/logs/ingest.log
+
 kalshi:
   base_url: https://api.elections.kalshi.com/trade-api/v2
   series_ticker: KXNFLGAME
   max_rps: 2
   historical_cutoff: "2026-10-21T00:00:00Z"
+  # nflverse team code -> candidate Kalshi codes, tried in order when constructing event
+  # tickers (KXNFLGAME-YYMMMDD<AWAY><HOME>). Teams not listed map to [same code].
+  ticker_variants:
+    JAX: [JAX, JAC]
+    LA: [LA, LAR]
+    WAS: [WAS, WSH]
+    LV: [LV, LVR]
 
 nflverse:
   games_path: data/raw/nflverse/games.csv

@@ -1,0 +1,24 @@
+{
+  "event": {
+    "category": "Sports",
+    "collateral_return_type": "MECNET",
+    "event_ticker": "KXNFLGAME-26SEP09NESEA",
+    "exchange_index": 0,
+    "last_updated_ts": "2026-09-10T04:43:17.830048Z",
+    "mutually_exclusive": true,
+    "product_metadata": {
+      "competition": "Pro Football",
+      "competition_scope": "Game"
+    },
+    "series_ticker": "KXNFLGAME",
+    "settlement_sources": [
+      {
+        "name": "the Governing League",
+        "url": "https://www.nfl.com/"
+      }
+    ],
+    "sub_title": "NE vs SEA (Sep 9)",
+    "title": "New England vs Seattle"
+  },
+  "markets": []
+}

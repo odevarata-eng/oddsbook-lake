@@ -66,6 +66,22 @@ Facts verified against the live API. Treat as ground truth; update only from new
   (Sep 2026) markets are NOT in the live list - fetch per-ticker from
   `/historical/markets/{ticker}`.
 
+### Kalshi (from Stage C `oddsbook ingest kalshi --what markets`, 2026-12-19)
+
+- Schedule construction found all 208 Weeks 1-14 events with the primary candidate (gameday ET,
+  AWAY then HOME, incl. the 9 neutral-site games); no swapped/date fallback was needed.
+- Kalshi team codes differing from nflverse: `JAX`->`JAC`, `LA`->`LAR`. `WAS` and `LV` are the
+  same as nflverse (the `WSH`/`LVR` variants were never needed).
+- `GET /events/{ticker}` -> HTTP 404 `{"error":{"code":"not_found"}}` for a non-existent
+  ticker. For post-cutoff events the response's top-level `markets` holds the 2 markets (even
+  without `with_nested_markets`); for pre-cutoff events it is `[]`.
+- `GET /markets/{ticker}` (live) and `/historical/markets/{ticker}` both return `{"market": {...}}`.
+  Routing by kickoff+4h vs the cutoff was exact: Weeks 1-6 historical, 7-14 live, zero 404s.
+- The live settled list (264 markets / 132 events, close_time 2026-10-12 .. 2026-12-18) includes
+  some pre-cutoff-close markets (Oct 12-20) yet per-ticker fetches for those are historical-only.
+- Tie games settle `result: "scalar"`, `settlement_value_dollars "0.5000"` on both markets
+  (2026_05_NYG_WAS, 27-27 OT).
+
 ### nflverse
 
 - `data/raw/nflverse/games.csv` already downloaded. 2026 REG Weeks 1-14 complete: 208 games, all
