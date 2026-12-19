@@ -9,8 +9,9 @@
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, tzinfo
 from decimal import Decimal, InvalidOperation
+from zoneinfo import ZoneInfo
 
 PRICE_SCALE = 10_000
 """Number of price units (``_e4``) per whole currency unit."""
@@ -33,6 +34,8 @@ _ISO_RE = re.compile(
     $""",
     re.VERBOSE,
 )
+
+_CLOCK_RE = re.compile(r"^(?P<h>[01]\d|2[0-3]):(?P<m>[0-5]\d)(?::(?P<s>[0-5]\d))?$")
 
 
 def dollars_str_to_e4(value: str | Decimal) -> int:
@@ -105,6 +108,28 @@ def iso_to_ns(value: str) -> int:
         frac = frac[:9]
     frac_ns = int(frac.ljust(9, "0")) if frac else 0
     return whole_s * NS_PER_S + frac_ns
+
+
+def local_to_ns(day: str, clock: str, tz: str | tzinfo) -> int:
+    """Wall-clock ``day`` (``YYYY-MM-DD``) + ``clock`` (``HH:MM[:SS]``) in zone ``tz`` -> UTC ns.
+
+    Daylight-saving is resolved by :mod:`zoneinfo` (``fold=0`` for repeated wall times). Exact
+    integer arithmetic; raises ``ValueError`` on malformed input.
+    """
+    if not isinstance(day, str) or not isinstance(clock, str):
+        raise TypeError(f"local_to_ns expects strings, got {day!r}, {clock!r}")
+    m = _CLOCK_RE.match(clock.strip())
+    if m is None:
+        raise ValueError(f"local_to_ns: not a HH:MM[:SS] time: {clock!r}")
+    zone = ZoneInfo(tz) if isinstance(tz, str) else tz
+    try:
+        local = datetime.fromisoformat(day.strip()).replace(
+            hour=int(m["h"]), minute=int(m["m"]), second=int(m["s"] or 0), tzinfo=zone
+        )
+    except ValueError as exc:
+        raise ValueError(f"local_to_ns: invalid date/time {day!r} {clock!r}: {exc}") from exc
+    delta = local.astimezone(UTC) - _EPOCH
+    return (delta // timedelta(seconds=1)) * NS_PER_S
 
 
 def unix_s_to_ns(value: int | float | Decimal) -> int:

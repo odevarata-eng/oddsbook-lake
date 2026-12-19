@@ -82,6 +82,20 @@ Facts verified against the live API. Treat as ground truth; update only from new
 - Tie games settle `result: "scalar"`, `settlement_value_dollars "0.5000"` on both markets
   (2026_05_NYG_WAS, 27-27 OT).
 
+### Kalshi (from Stage D `oddsbook clean` over all real raw data, 2026-12-19)
+
+- Historical candles (`/historical/markets/{t}/candlesticks`): `price`/`yes_bid`/`yes_ask`
+  sub-object values are **dollar decimal strings** (`"close": "0.3800"`), NOT integer cents;
+  `volume`/`open_interest` are fractional strings (`"75.66"`). Clean still accepts int = cents.
+- Untraded minutes ARE present (not omitted): `price.{open,high,low,close,mean}` = null,
+  `price.previous` set, `volume "0.00"`, bid/ask populated (~16% of all bars) -> `close_e4` null.
+- All 416 markets: `status "finalized"`, `settlement_value_dollars` populated, `volume` null and
+  `volume_fp` populated. Winners settle `1.0000` but `last_price_dollars` is `0.9900`; the tie's
+  WAS market has `last_price_dollars "0.5100"` vs settlement `0.5000` -> settlement must come
+  from `settlement_value_dollars`, never `last_price`.
+- Every Weeks 1-14 event ticker is AWAY then HOME on the ET gameday (208/208 `exact`), incl. the
+  9 neutral-site games. No real code pair produces an ambiguous ticker split.
+
 ### nflverse
 
 - `data/raw/nflverse/games.csv` already downloaded. 2026 REG Weeks 1-14 complete: 208 games, all

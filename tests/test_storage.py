@@ -109,3 +109,43 @@ def test_failed_write_leaves_no_temp_file_and_no_marker(tmp_path):
         write_raw_json([object()], path)  # not JSON-serialisable
     assert not is_done(path)
     assert not path.parent.exists() or list(path.parent.iterdir()) == []
+
+
+def test_iter_done_skips_incomplete_and_parses_partitions(tmp_path):
+    from lakekit.storage import iter_done
+
+    a = partition_path(tmp_path, "raw", "src/t", "f.json", season=2026, week=1, key="A")
+    b = partition_path(tmp_path, "raw", "src/t", "f.json", season=2026, week=2, key="B")
+    write_raw_json([1], a)
+    write_raw_json([2], b)
+    marker_path(b).unlink()  # b is "still being written"
+    got = list(iter_done(tmp_path, "raw", "src/t", "f.json"))
+    assert got == [(a, {"season": "2026", "week": "1", "key": "A"})]
+    assert list(iter_done(tmp_path, "raw", "missing", "f.json")) == []
+
+
+def test_delete_file_removes_marker_and_data(tmp_path):
+    from lakekit.storage import delete_file
+
+    p = partition_path(tmp_path, "clean", "t", "t.parquet", week=1)
+    write_parquet(pl.DataFrame({"x": [1]}), p)
+    assert delete_file(p) is True
+    assert not p.exists() and not marker_path(p).exists()
+    assert delete_file(p) is False
+
+
+def test_read_parquet_dataset_adds_missing_partition_columns(tmp_path):
+    from lakekit.storage import read_parquet_dataset
+
+    for week in (1, 2):
+        p = partition_path(tmp_path, "clean", "t", "t.parquet", season=2026, week=week)
+        write_parquet(pl.DataFrame({"x": [week], "season": [2026]}), p)
+    df = read_parquet_dataset(
+        tmp_path, "clean", "t", "t.parquet", partition_types={"week": pl.Int64}
+    )
+    assert df.sort("x").to_dict(as_series=False) == {
+        "x": [1, 2],
+        "season": [2026, 2026],
+        "week": [1, 2],
+    }
+    assert read_parquet_dataset(tmp_path, "clean", "nothing", "t.parquet") is None

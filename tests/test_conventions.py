@@ -120,3 +120,17 @@ def test_unix_s_to_ns():
         unix_s_to_ns(float("nan"))
     with pytest.raises(TypeError):
         unix_s_to_ns("1")
+
+
+def test_local_to_ns_handles_dst():
+    from lakekit.conventions import local_to_ns
+
+    ny = "America/New_York"
+    assert local_to_ns("2026-09-09", "20:20", ny) == iso_to_ns("2026-09-10T00:20:00Z")
+    assert local_to_ns("2026-11-08", "13:00", ny) == iso_to_ns("2026-11-08T18:00:00Z")
+    assert local_to_ns("2026-11-08", "13:00:05", "UTC") == iso_to_ns("2026-11-08T13:00:05Z")
+    for bad in ("25:00", "1:00", "13:60", ""):
+        with pytest.raises(ValueError):
+            local_to_ns("2026-11-08", bad, ny)
+    with pytest.raises(ValueError):
+        local_to_ns("2026-02-30", "13:00", ny)

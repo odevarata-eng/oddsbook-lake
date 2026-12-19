@@ -19,7 +19,7 @@ import json
 import os
 import tempfile
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import IO, Any, Literal
 
@@ -146,6 +146,72 @@ def write_raw_json(
 def read_raw_json(path: str | os.PathLike[str]) -> Any:
     """Read a JSON file written by :func:`write_raw_json`."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def delete_file(path: str | os.PathLike[str]) -> bool:
+    """Remove data file ``path`` and its marker (marker first). True if anything was removed."""
+    p = Path(path)
+    m = marker_path(p)
+    had = m.exists() or p.exists()
+    m.unlink(missing_ok=True)
+    p.unlink(missing_ok=True)
+    return had
+
+
+def parse_partitions(path: str | os.PathLike[str], base: str | os.PathLike[str]) -> dict[str, str]:
+    """Hive ``k=v`` directory segments between ``base`` and ``path``'s file name, in order."""
+    rel = Path(path).relative_to(base)
+    parts: dict[str, str] = {}
+    for seg in rel.parts[:-1]:
+        if "=" not in seg:
+            raise ValueError(f"{path}: path segment {seg!r} is not a k=v partition")
+        k, v = seg.split("=", 1)
+        parts[k] = v
+    return parts
+
+
+def iter_done(
+    root: str | os.PathLike[str], layer: str, dataset: str, filename: str
+) -> Iterator[tuple[Path, dict[str, str]]]:
+    """Yield ``(path, partitions)`` for every *completed* ``filename`` under a dataset.
+
+    Files without a valid ``_SUCCESS`` marker (in progress, or crashed mid-write) are skipped,
+    so this is safe to call while another process is still writing the dataset. Ordered by path.
+    """
+    base = partition_path(root, layer, dataset)
+    if not base.is_dir():
+        return
+    for p in sorted(base.rglob(filename)):
+        if p.is_file() and is_done(p):
+            yield p, parse_partitions(p, base)
+
+
+def read_parquet_dataset(
+    root: str | os.PathLike[str],
+    layer: str,
+    dataset: str,
+    filename: str,
+    *,
+    partition_types: Mapping[str, pl.DataType | type[pl.DataType]] | None = None,
+) -> pl.DataFrame | None:
+    """Concatenate every completed ``filename`` under a dataset; ``None`` if there is none.
+
+    Hive partition values become columns when the file does not already contain them, cast to
+    ``partition_types[key]`` (default: string).
+    """
+    types = dict(partition_types or {})
+    frames = []
+    for path, parts in iter_done(root, layer, dataset, filename):
+        df = pl.read_parquet(path)
+        extra = [
+            pl.lit(v).cast(types.get(k, pl.String), strict=True).alias(k)
+            for k, v in parts.items()
+            if k not in df.columns
+        ]
+        frames.append(df.with_columns(extra) if extra else df)
+    if not frames:
+        return None
+    return pl.concat(frames, how="vertical")
 
 
 def write_parquet(

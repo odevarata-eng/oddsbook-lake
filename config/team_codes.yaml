@@ -1,0 +1,49 @@
+# Team codes. QUOTE any code YAML could read as a non-string (e.g. "NO", "ON", "Y").
+# Canonical = nflverse codes (all 32 teams). `oddsbook.matching.teams.canonical()`
+# accepts a canonical code OR an alias (e.g. a Kalshi code) and returns the canonical code.
+
+canonical:
+  ARI: Arizona Cardinals
+  ATL: Atlanta Falcons
+  BAL: Baltimore Ravens
+  BUF: Buffalo Bills
+  CAR: Carolina Panthers
+  CHI: Chicago Bears
+  CIN: Cincinnati Bengals
+  CLE: Cleveland Browns
+  DAL: Dallas Cowboys
+  DEN: Denver Broncos
+  DET: Detroit Lions
+  GB: Green Bay Packers
+  HOU: Houston Texans
+  IND: Indianapolis Colts
+  JAX: Jacksonville Jaguars
+  KC: Kansas City Chiefs
+  LA: Los Angeles Rams
+  LAC: Los Angeles Chargers
+  LV: Las Vegas Raiders
+  MIA: Miami Dolphins
+  MIN: Minnesota Vikings
+  NE: New England Patriots
+  "NO": New Orleans Saints # quoted: bare NO is YAML boolean false
+  NYG: New York Giants
+  NYJ: New York Jets
+  PHI: Philadelphia Eagles
+  PIT: Pittsburgh Steelers
+  SEA: Seattle Seahawks
+  SF: San Francisco 49ers
+  TB: Tampa Bay Buccaneers
+  TEN: Tennessee Titans
+  WAS: Washington Commanders
+
+# alias -> canonical (nflverse) code. Canonical codes map to themselves implicitly.
+aliases:
+  JAC: JAX # Kalshi (verified Stage C)
+  LAR: LA # Kalshi (verified Stage C)
+  WSH: WAS # common variant; Kalshi uses WAS (verified Stage C)
+  LVR: LV # common variant; Kalshi uses LV (verified Stage C)
+
+# canonical (nflverse) -> Kalshi code, only where they differ (verified Stage C).
+kalshi:
+  JAX: JAC
+  LA: LAR

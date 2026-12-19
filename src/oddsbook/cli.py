@@ -6,9 +6,9 @@ import argparse
 import sys
 from collections.abc import Sequence
 
+CLEAN_TABLES = ("markets", "minute_bars", "trades", "games")
+
 STUBS: dict[str, str] = {
-    "clean": "Type and normalise raw data into data/clean (+ quarantine).",
-    "match": "Match Kalshi events to nflverse games (unmatched -> quarantine).",
     "check": "Run settlement and data-quality checks.",
     "report": "Build the Kalshi-vs-Vegas calibration report.",
     "demo": "Run the pipeline end-to-end on bundled fixtures.",
@@ -62,6 +62,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="Smoke run: process at most N markets (for --what markets nothing is written).",
     )
 
+    clean = sub.add_parser(
+        "clean",
+        parents=[common],
+        help="Type raw partitions into data/clean (unparseable rows -> data/quarantine).",
+    )
+    clean.add_argument(
+        "--tables",
+        default=",".join(CLEAN_TABLES),
+        help=f"Comma-separated subset of {', '.join(CLEAN_TABLES)} (default: all).",
+    )
+    clean.add_argument("--weeks", default=None, help="Weeks, e.g. '1-14' (default: all present).")
+    sub.add_parser(
+        "match",
+        parents=[common],
+        help="Match Kalshi events to nflverse games -> data/final/game_map (+ quarantine).",
+    )
+
     for name, help_text in STUBS.items():
         sub.add_parser(name, help=f"{help_text} (not implemented yet)")
     return parser
@@ -86,6 +103,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             return run_ingest_nflverse(cfg)
         weeks = parse_weeks(args.weeks) if args.weeks else [int(w) for w in cfg["weeks"]]
         return run_ingest_kalshi(cfg, args.what, weeks, args.limit_markets)
+    if args.command == "clean":
+        from oddsbook.clean import run_clean
+        from oddsbook.config import load_config, parse_weeks
+
+        tables = [t.strip() for t in args.tables.split(",") if t.strip()]
+        bad = [t for t in tables if t not in CLEAN_TABLES]
+        if bad or not tables:
+            print(f"oddsbook clean: unknown table(s) {bad}; choose from {CLEAN_TABLES}")
+            return 2
+        weeks = parse_weeks(args.weeks) if args.weeks else None
+        return run_clean(load_config(args.config), tables, weeks)
+    if args.command == "match":
+        from oddsbook.config import load_config
+        from oddsbook.matching import run_match
+
+        return run_match(load_config(args.config))
     print(f"oddsbook {args.command}: not implemented yet.", file=sys.stderr)
     return 2
 
