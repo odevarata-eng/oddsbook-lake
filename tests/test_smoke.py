@@ -35,7 +35,7 @@ def test_cli_has_subcommand(cmd):
 
 
 def test_stub_subcommand_exits_nonzero(capsys):
-    assert cli.main(["check"]) == 2
+    assert cli.main(["report"]) == 2
     assert "not implemented" in capsys.readouterr().err
 
 

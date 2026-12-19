@@ -1,0 +1,133 @@
+{
+  "market_count": {
+    "n_games": 208,
+    "n_bad": 0
+  },
+  "settlement": {
+    "n_decisive": 207,
+    "n_bad_decisive": 0,
+    "ties": [
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "home_score": 27,
+        "away_score": 27,
+        "home_result": "scalar",
+        "away_result": "scalar",
+        "home_settlement_value_e4": 5000,
+        "away_settlement_value_e4": 5000,
+        "ok": true
+      }
+    ]
+  },
+  "pair_sum": {
+    "n_minutes": 490299,
+    "n_flagged": 2,
+    "pct_flagged": 0.0004079143543021707,
+    "n_games": 208,
+    "n_games_flagged": 2,
+    "abs_dev_median_all_e4": 0.0,
+    "n_one_sided": 0,
+    "n_wide": 1,
+    "n_untraded_leg": 0,
+    "n_in_game": 2,
+    "n_over": 0,
+    "min_leg_volume": 59403,
+    "n_wide_or_one_sided": 1,
+    "n_explained": 1,
+    "top_games": [
+      [
+        "2026_02_NO_BAL",
+        1
+      ],
+      [
+        "2026_02_IND_KC",
+        1
+      ]
+    ],
+    "top10_game_share": 100.0,
+    "median_abs_dev_flagged_e4": 575.0
+  },
+  "trade_sanity": {
+    "n_trades": 1687904,
+    "n_markets": 30,
+    "by_rule": {
+      "ts_after_close": 7743
+    },
+    "weeks": [
+      14
+    ],
+    "late_n": 7743,
+    "late_markets": 29,
+    "late_max_s": 59.863731,
+    "late_at_settled_price": 7366,
+    "late_other": [
+      {
+        "market_ticker": "KXNFLGAME-26DEC13TBBAL-BAL",
+        "result": "no",
+        "n": 181,
+        "p_lo": 200,
+        "p_hi": 300,
+        "max_s": 2.6503780000000003
+      },
+      {
+        "market_ticker": "KXNFLGAME-26DEC13TBBAL-TB",
+        "result": "yes",
+        "n": 196,
+        "p_lo": 9500,
+        "p_hi": 9800,
+        "max_s": 2.669966
+      }
+    ],
+    "late_contracts": 1950802,
+    "late_trades_markets_total": 30
+  },
+  "gaps": {
+    "n_games": 10,
+    "n_markets": 20,
+    "n_cells": 1200,
+    "zero": 0,
+    "missing": 0,
+    "n_markets_with_gaps": 0,
+    "max_gap_market": [
+      {
+        "game_id": "2026_12_PHI_DAL",
+        "side": "home",
+        "market_ticker": "KXNFLGAME-26NOV26PHIDAL-DAL",
+        "game_volume": 114283073,
+        "bar_volume": 35073102,
+        "zero_volume_min": 0,
+        "missing_bar_min": 0,
+        "volume_last_60m": 23056974,
+        "last_minute_end_utc": "2026-11-27T01:34:00Z",
+        "gap_min": 0
+      }
+    ]
+  },
+  "volume_reconciliation": {
+    "n_trade_markets": 30,
+    "n_trades": 1687904,
+    "n_trades_outside_bar_window": 103798,
+    "n_trades_before_first_bar": 88494,
+    "n_trades_after_last_bar": 15304,
+    "n_minutes": 79170,
+    "n_exact": 59160,
+    "pct_exact": 74.72527472527473,
+    "median_abs_diff": 0.0,
+    "mean_abs_diff": 0.8153593532903878,
+    "max_abs_diff": 353,
+    "n_mismatch_within_rounding": 20010,
+    "n_no_bar": 0,
+    "n_bar_vol_no_trades": 0,
+    "sum_trade_count": 326830160,
+    "sum_bar_volume": 326844508,
+    "raw": {
+      "n_minutes": 79170,
+      "n_exact": 79170,
+      "pct_exact": 100.0,
+      "max_abs_diff": "0.00",
+      "n_markets": 30,
+      "n_raw_trades": 1687904,
+      "n_block_trades": 0
+    }
+  }
+}

@@ -105,13 +105,24 @@ def _status(r: CheckResult) -> str:
     return "WARN" if r.severity == "warn" else "FAIL"
 
 
-def render_markdown(results: Sequence[CheckResult], title: str, *, n_examples: int = 5) -> str:
-    """Render a summary table plus up to ``n_examples`` example rows per failed check."""
+def render_markdown(
+    results: Sequence[CheckResult], title: str, *, n_examples: int = 5, level: int = 1
+) -> str:
+    """Render a summary table plus up to ``n_examples`` example rows per failed check.
+
+    ``level`` is the heading level of ``title`` (sub-sections nest below it), so the output can
+    be embedded as a section of a larger document.
+    """
+    if not 1 <= level <= 4:
+        raise ValueError(f"level must be 1..4, got {level}")
+    h = "#" * level
     n_pass = sum(r.passed for r in results)
+    n_warn = sum(not r.passed and r.severity == "warn" for r in results)
+    n_fail = len(results) - n_pass - n_warn
     out = [
-        f"# {title}",
+        f"{h} {title}",
         "",
-        f"{len(results)} checks: {n_pass} passed, {len(results) - n_pass} failed.",
+        f"{len(results)} checks: {n_pass} passed, {n_fail} failed, {n_warn} warned.",
         "",
         "| Check | Severity | Status | Checked | Failed | Note |",
         "| --- | --- | --- | ---: | ---: | --- |",
@@ -123,9 +134,9 @@ def render_markdown(results: Sequence[CheckResult], title: str, *, n_examples: i
         )
     failed = [r for r in results if not r.passed]
     if failed:
-        out += ["", "## Failures"]
+        out += ["", f"{h}# Failures"]
         for r in failed:
-            out += ["", f"### {r.name} ({_status(r)})"]
+            out += ["", f"{h}## {r.name} ({_status(r)})"]
             if r.description:
                 out += ["", r.description]
             if r.note:

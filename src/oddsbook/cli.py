@@ -9,7 +9,6 @@ from collections.abc import Sequence
 CLEAN_TABLES = ("markets", "minute_bars", "trades", "games")
 
 STUBS: dict[str, str] = {
-    "check": "Run settlement and data-quality checks.",
     "report": "Build the Kalshi-vs-Vegas calibration report.",
     "demo": "Run the pipeline end-to-end on bundled fixtures.",
     "all": "Run ingest, clean, match, check and report in order.",
@@ -79,6 +78,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Match Kalshi events to nflverse games -> data/final/game_map (+ quarantine).",
     )
 
+    chk = sub.add_parser(
+        "check",
+        parents=[common],
+        help="Settlement + data-quality checks -> reports/dq_report.md (exit 1 on errors).",
+    )
+    chk.add_argument("--out", default="reports/dq_report.md", help="Report path.")
+
     for name, help_text in STUBS.items():
         sub.add_parser(name, help=f"{help_text} (not implemented yet)")
     return parser
@@ -119,6 +125,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         from oddsbook.matching import run_match
 
         return run_match(load_config(args.config))
+    if args.command == "check":
+        from oddsbook.checks import run_check
+        from oddsbook.config import load_config
+
+        return run_check(load_config(args.config), args.out)
     print(f"oddsbook {args.command}: not implemented yet.", file=sys.stderr)
     return 2
 

@@ -69,7 +69,7 @@ def test_render_markdown(ctx):
     ]
     md = render_markdown(run_checks(checks, ctx), "DQ report")
     assert md.startswith("# DQ report\n")
-    assert "2 checks: 1 passed, 1 failed." in md
+    assert "2 checks: 1 passed, 1 failed, 0 warned." in md
     assert "| price_nonnegative | error | FAIL | 7 | 5 |" in md
     assert "| id_unique | warn | PASS | 7 | 0 |" in md
     assert "### price_nonnegative (FAIL)" in md
@@ -77,6 +77,11 @@ def test_render_markdown(ctx):
     assert "| id | price_e4 | qty |" in md
     # Passing checks get no example section.
     assert "### id_unique" not in md
+
+    nested = render_markdown(run_checks(checks, ctx), "Checks", level=2)
+    assert nested.startswith("## Checks\n")
+    assert "\n### Failures\n" in nested
+    assert "\n#### price_nonnegative (FAIL)\n" in nested
 
 
 def test_render_markdown_caps_examples_at_five():
