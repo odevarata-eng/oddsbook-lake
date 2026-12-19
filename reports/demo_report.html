@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OddsBook Lake - Kalshi vs Vegas</title><style>
+:root { color-scheme: light; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+  sans-serif; color: #191919; background: #ffffff; max-width: 980px; margin: 2rem auto;
+  padding: 0 1.25rem; line-height: 1.5; }
+h1 { font-size: 1.7rem; margin-bottom: .25rem; }
+h2 { font-size: 1.2rem; margin-top: 2.2rem; border-bottom: 1px solid #e6e6e6;
+  padding-bottom: .3rem; }
+.sub { color: #666666; margin-top: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .75rem; margin: 1.25rem 0; }
+.tile { border: 1px solid #e6e6e6; border-radius: 8px; padding: .75rem .9rem; }
+.tile .v { font-size: 1.45rem; font-weight: 650; }
+.tile .l { color: #666666; font-size: .85rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 1rem; }
+th, td { padding: .35rem .55rem; border-bottom: 1px solid #e6e6e6; text-align: left; }
+th { color: #666666; font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: #666666; font-size: .88rem; }
+figure { margin: 1rem 0; }
+figure svg { width: 100%; height: auto; }
+figure.square svg { max-width: 520px; display: block; }
+figcaption { color: #666666; font-size: .88rem; }
+</style></head><body>
+<h1>OddsBook Lake: Kalshi vs Vegas on NFL games</h1>
+<p class="sub">Generated 2026-12-19 07:12 UTC by <code>oddsbook report</code></p>
+<p>OddsBook Lake collects every Kalshi NFL game-winner contract for the 2026 season (weeks 1-14) - minute-by-minute prices and, for week 14, every individual trade - and lines each market up with the official nflverse schedule, final score and Vegas closing moneyline. It checks that every contract paid out the way the final score says it should, then asks a simple question: an hour before kickoff, how good is the Kalshi price as a forecast of who wins, compared with the Vegas line? Across 207 decided games, Kalshi 1h before kickoff scored a Brier of 0.2088 versus 0.2091 for Vegas (lower is better), and the two disagreed by 0.7 percentage points in a typical game.</p>
+<div class="tiles"><div class="tile"><div class="v">208</div><div class="l">NFL games matched</div></div><div class="tile"><div class="v">100.0%</div><div class="l">Kalshi events matched to a game</div></div><div class="tile"><div class="v">207/207</div><div class="l">decisive games settled correctly</div></div><div class="tile"><div class="v">1,152,120</div><div class="l">1-minute price bars</div></div><div class="tile"><div class="v">1,687,904</div><div class="l">trades (week 14)</div></div></div>
+<h2>Forecast accuracy (lower is better)</h2>
+<table><thead><tr><th>Source</th><th>Horizon</th><th class="num">n</th><th class="num">Brier</th><th class="num">Log loss</th></tr></thead><tbody><tr><td>Kalshi, pair-normalized</td><td>24h before kickoff</td><td class="num">207</td><td class="num">0.2097</td><td class="num">0.6070</td></tr><tr><td>Kalshi, pair-normalized</td><td>1h before kickoff</td><td class="num">207</td><td class="num">0.2088</td><td class="num">0.6056</td></tr><tr><td>Kalshi, pair-normalized</td><td>5m before kickoff</td><td class="num">207</td><td class="num">0.2084</td><td class="num">0.6045</td></tr><tr><td>Kalshi, raw home YES</td><td>24h before kickoff</td><td class="num">207</td><td class="num">0.2096</td><td class="num">0.6068</td></tr><tr><td>Kalshi, raw home YES</td><td>1h before kickoff</td><td class="num">207</td><td class="num">0.2087</td><td class="num">0.6051</td></tr><tr><td>Kalshi, raw home YES</td><td>5m before kickoff</td><td class="num">207</td><td class="num">0.2083</td><td class="num">0.6043</td></tr><tr><td>Vegas, multiplicative devig</td><td>closing line</td><td class="num">207</td><td class="num">0.2091</td><td class="num">0.6058</td></tr><tr><td>Vegas, power devig</td><td>closing line</td><td class="num">207</td><td class="num">0.2089</td><td class="num">0.6052</td></tr><tr><td>Vegas, Shin devig</td><td>closing line</td><td class="num">207</td><td class="num">0.2089</td><td class="num">0.6053</td></tr><tr><td>Coin flip (always 50%)</td><td>reference</td><td class="num">207</td><td class="num">0.2500</td><td class="num">0.6931</td></tr></tbody></table>
+<p class="note">Brier = mean squared error of the home-win probability (always guessing 50% scores 0.25). Log loss punishes confident misses harder (50% scores 0.693). n = games with a forecast. 1 tie game excluded (no winner).</p>
+<h2>Do the probabilities mean what they say?</h2>
+<table><thead><tr><th>Bucket (home p)</th><th class="num">Kalshi n</th><th class="num">Kalshi mean pred</th><th class="num">Kalshi home-win rate</th><th class="num">Vegas n</th><th class="num">Vegas mean pred</th><th class="num">Vegas home-win rate</th></tr></thead><tbody><tr><td>0.0-0.1</td><td class="num">1</td><td class="num">0.075</td><td class="num">0.000</td><td class="num">1</td><td class="num">0.096</td><td class="num">0.000</td></tr><tr><td>0.1-0.2</td><td class="num">3</td><td class="num">0.172</td><td class="num">0.000</td><td class="num">3</td><td class="num">0.178</td><td class="num">0.000</td></tr><tr><td>0.2-0.3</td><td class="num">18</td><td class="num">0.251</td><td class="num">0.278</td><td class="num">17</td><td class="num">0.256</td><td class="num">0.235</td></tr><tr><td>0.3-0.4</td><td class="num">37</td><td class="num">0.356</td><td class="num">0.297</td><td class="num">33</td><td class="num">0.353</td><td class="num">0.303</td></tr><tr><td>0.4-0.5</td><td class="num">28</td><td class="num">0.451</td><td class="num">0.464</td><td class="num">30</td><td class="num">0.439</td><td class="num">0.433</td></tr><tr><td>0.5-0.6</td><td class="num">28</td><td class="num">0.562</td><td class="num">0.500</td><td class="num">37</td><td class="num">0.561</td><td class="num">0.514</td></tr><tr><td>0.6-0.7</td><td class="num">38</td><td class="num">0.641</td><td class="num">0.632</td><td class="num">34</td><td class="num">0.647</td><td class="num">0.676</td></tr><tr><td>0.7-0.8</td><td class="num">35</td><td class="num">0.748</td><td class="num">0.771</td><td class="num">36</td><td class="num">0.747</td><td class="num">0.750</td></tr><tr><td>0.8-0.9</td><td class="num">16</td><td class="num">0.837</td><td class="num">0.750</td><td class="num">14</td><td class="num">0.839</td><td class="num">0.786</td></tr><tr><td>0.9-1.0</td><td class="num">3</td><td class="num">0.915</td><td class="num">1.000</td><td class="num">2</td><td class="num">0.913</td><td class="num">1.000</td></tr></tbody></table>
+<figure class="square"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="432pt" viewBox="0 0 460.8 432" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 432 
+L 460.8 432 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 57.422344 393.377656 
+L 435.6 393.377656 
+L 435.6 39.460645 
+L 57.422344 39.460645 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 57.422344 393.377656 
+L 57.422344 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="57.422344" y="404.475312" transform="rotate(-0 57.422344 404.475312)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 133.057875 393.377656 
+L 133.057875 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="133.057875" y="404.475312" transform="rotate(-0 133.057875 404.475312)">20%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 208.693406 393.377656 
+L 208.693406 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="208.693406" y="404.475312" transform="rotate(-0 208.693406 404.475312)">40%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 284.328938 393.377656 
+L 284.328938 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="284.328938" y="404.475312" transform="rotate(-0 284.328938 404.475312)">60%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 359.964469 393.377656 
+L 359.964469 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="359.964469" y="404.475312" transform="rotate(-0 359.964469 404.475312)">80%</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 435.6 393.377656 
+L 435.6 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="435.6" y="404.475312" transform="rotate(-0 435.6 404.475312)">100%</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="246.511172" y="418.476094" transform="rotate(-0 246.511172 418.476094)">Forecast chance the home team wins (bucket average)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <path d="M 57.422344 393.377656 
+L 435.6 393.377656 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="397.176484" transform="rotate(-0 53.922344 397.176484)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15">
+      <path d="M 57.422344 322.594254 
+L 435.6 322.594254 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="326.393082" transform="rotate(-0 53.922344 326.393082)">20%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <path d="M 57.422344 251.810852 
+L 435.6 251.810852 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="255.60968" transform="rotate(-0 53.922344 255.60968)">40%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_19">
+      <path d="M 57.422344 181.027449 
+L 435.6 181.027449 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="184.826277" transform="rotate(-0 53.922344 184.826277)">60%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21">
+      <path d="M 57.422344 110.244047 
+L 435.6 110.244047 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="114.042875" transform="rotate(-0 53.922344 114.042875)">80%</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_23">
+      <path d="M 57.422344 39.460645 
+L 435.6 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="43.259473" transform="rotate(-0 53.922344 43.259473)">100%</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="18.930938" y="216.41915" transform="rotate(-90 18.930938 216.41915)">How often the home team actually won</text>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <path d="M 57.422344 393.377656 
+L 435.6 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke-dasharray: 4.8,3.6; stroke-dashoffset: 0; stroke: #9c9c9c; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 85.785668 393.377656 
+L 122.342841 393.377656 
+L 152.48361 295.067375 
+L 192.083353 288.159085 
+L 228.093733 229.059044 
+L 269.865464 216.41915 
+L 299.722551 169.851123 
+L 340.183491 120.355961 
+L 374.101371 127.939897 
+L 403.454899 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="mebc13bf077" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #ffffff; stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#ped0928004f)">
+     <use xlink:href="#mebc13bf077" x="85.785668" y="393.377656" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="122.342841" y="393.377656" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="152.48361" y="295.067375" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="192.083353" y="288.159085" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="228.093733" y="229.059044" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="269.865464" y="216.41915" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="299.722551" y="169.851123" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="340.183491" y="120.355961" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="374.101371" y="127.939897" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mebc13bf077" x="403.454899" y="39.460645" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <path d="M 93.768938 393.377656 
+L 124.756659 393.377656 
+L 154.20723 310.103065 
+L 191.102957 286.130077 
+L 223.576488 240.013618 
+L 269.499926 211.636488 
+L 302.023248 153.963207 
+L 339.92204 127.939897 
+L 374.663453 115.300004 
+L 402.543973 39.460645 
+" clip-path="url(#ped0928004f)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m96b39142f2" d="M -3.5 3.5 
+L 3.5 3.5 
+L 3.5 -3.5 
+L -3.5 -3.5 
+z
+" style="stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#ped0928004f)">
+     <use xlink:href="#m96b39142f2" x="93.768938" y="393.377656" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="124.756659" y="393.377656" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="154.20723" y="310.103065" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="191.102957" y="286.130077" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="223.576488" y="240.013618" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="269.499926" y="211.636488" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="302.023248" y="153.963207" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="339.92204" y="127.939897" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="374.663453" y="115.300004" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m96b39142f2" x="402.543973" y="39.460645" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 57.422344 393.377656 
+L 57.422344 39.460645 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 57.422344 393.377656 
+L 435.6 393.377656 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(57.422344 20.257637)">Do the forecasts mean what they say?</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(57.422344 33.460645)">207 decisive games, grouped into 10 buckets</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_28">
+     <path d="M 65.522344 51.249238 
+L 74.522344 51.249238 
+L 83.522344 51.249238 
+" style="fill: none; stroke-dasharray: 4.8,3.6; stroke-dashoffset: 0; stroke: #9c9c9c; stroke-width: 1.2"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="90.722344" y="54.399238" transform="rotate(-0 90.722344 54.399238)">Perfectly calibrated</text>
+    </g>
+    <g id="line2d_29">
+     <path d="M 65.522344 64.749941 
+L 74.522344 64.749941 
+L 83.522344 64.749941 
+" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#mebc13bf077" x="74.522344" y="64.749941" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="90.722344" y="67.899941" transform="rotate(-0 90.722344 67.899941)">Kalshi, 1h before kickoff</text>
+    </g>
+    <g id="line2d_30">
+     <path d="M 65.522344 78.250645 
+L 74.522344 78.250645 
+L 83.522344 78.250645 
+" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m96b39142f2" x="74.522344" y="78.250645" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="90.722344" y="81.400645" transform="rotate(-0 90.722344 81.400645)">Vegas closing line (multiplicative)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ped0928004f">
+   <rect x="57.422344" y="39.460645" width="378.177656" height="353.917012"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Each point is one bucket of games: its average forecast (across) vs how often the home team actually won (up). Points on the dashed diagonal = perfectly calibrated.</figcaption></figure>
+<h2>Where Kalshi and Vegas disagreed most (1h before kickoff)</h2>
+<p class="note">Median gap 0.7 pp, mean 0.9 pp; 0 of 207 games more than 5 pp apart. Probabilities are for the home team.</p>
+<table><thead><tr><th class="num">#</th><th>Game</th><th class="num">Week</th><th class="num">Kalshi 1h (home)</th><th class="num">Vegas mult (home)</th><th class="num">Kalshi - Vegas (pp)</th><th>Result</th><th>Closer</th></tr></thead><tbody><tr><td class="num">1</td><td>CLE at NO</td><td class="num">9</td><td class="num">62.5</td><td class="num">66.4</td><td class="num">-3.9</td><td>NO won 23-22</td><td>Vegas</td></tr><tr><td class="num">2</td><td>ARI at LA</td><td class="num">6</td><td class="num">87.4</td><td class="num">84.0</td><td class="num">+3.4</td><td>ARI won 18-16</td><td>Vegas</td></tr><tr><td class="num">3</td><td>MIA at SF</td><td class="num">2</td><td class="num">89.5</td><td class="num">86.3</td><td class="num">+3.2</td><td>SF won 35-13</td><td>Kalshi</td></tr><tr><td class="num">4</td><td>NO at BAL</td><td class="num">2</td><td class="num">78.5</td><td class="num">75.7</td><td class="num">+2.8</td><td>NO won 24-17</td><td>Vegas</td></tr><tr><td class="num">5</td><td>ARI at LAC</td><td class="num">1</td><td class="num">81.3</td><td class="num">78.7</td><td class="num">+2.6</td><td>ARI won 26-14</td><td>Vegas</td></tr></tbody></table>
+<figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="331.2pt" viewBox="0 0 648 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 331.2 
+L 648 331.2 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 57.422344 292.255313 
+L 632.912667 292.255313 
+L 632.912667 25.157422 
+L 57.422344 25.157422 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 115.261377 292.255313 
+L 115.261377 25.157422 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="115.261377" y="303.35375" transform="rotate(-0 115.261377 303.35375)">-50h</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 211.928284 292.255313 
+L 211.928284 25.157422 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="211.928284" y="303.35375" transform="rotate(-0 211.928284 303.35375)">-40h</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 308.595192 292.255313 
+L 308.595192 25.157422 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="308.595192" y="303.35375" transform="rotate(-0 308.595192 303.35375)">-30h</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 405.262099 292.255313 
+L 405.262099 25.157422 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="405.262099" y="303.35375" transform="rotate(-0 405.262099 303.35375)">-20h</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 501.929007 292.255313 
+L 501.929007 25.157422 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="501.929007" y="303.35375" transform="rotate(-0 501.929007 303.35375)">-10h</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 598.595914 292.255313 
+L 598.595914 25.157422 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="598.595914" y="303.35375" transform="rotate(-0 598.595914 303.35375)">kickoff</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="345.167505" y="317.354531" transform="rotate(-0 345.167505 317.354531)">Hours relative to kickoff (negative = before the game)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <path d="M 57.422344 292.255313 
+L 632.912667 292.255313 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="296.054141" transform="rotate(-0 53.922344 296.054141)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15">
+      <path d="M 57.422344 238.835734 
+L 632.912667 238.835734 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="242.634562" transform="rotate(-0 53.922344 242.634562)">20%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <path d="M 57.422344 185.416156 
+L 632.912667 185.416156 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="189.214984" transform="rotate(-0 53.922344 189.214984)">40%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_19">
+      <path d="M 57.422344 131.996578 
+L 632.912667 131.996578 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="135.795406" transform="rotate(-0 53.922344 135.795406)">60%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21">
+      <path d="M 57.422344 78.577 
+L 632.912667 78.577 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="82.375828" transform="rotate(-0 53.922344 82.375828)">80%</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_23">
+      <path d="M 57.422344 25.157422 
+L 632.912667 25.157422 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="53.922344" y="28.95625" transform="rotate(-0 53.922344 28.95625)">100%</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="18.930938" y="158.706367" transform="rotate(-90 18.930938 158.706367)">Chance NO wins</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 598.595914 292.255313 
+L 632.912667 292.255313 
+L 632.912667 25.157422 
+L 598.595914 25.157422 
+z
+" clip-path="url(#p61978f0ac2)" style="fill: #f2f2f2"/>
+   </g>
+   <g id="line2d_25">
+    <path d="M 57.422344 130.661089 
+L 190.661565 130.661089 
+L 191.628234 129.028824 
+L 192.27268 129.028824 
+L 192.756014 130.661089 
+L 192.917126 129.028824 
+L 193.239349 129.028824 
+L 193.40046 129.849057 
+L 195.49491 129.849057 
+L 195.978245 129.028824 
+L 197.106025 129.028824 
+L 197.267137 130.661089 
+L 197.58936 129.028824 
+L 198.394917 129.028824 
+L 198.556029 130.661089 
+L 198.71714 130.661089 
+L 198.878252 129.028824 
+L 199.039363 129.028824 
+L 199.200475 130.661089 
+L 199.522698 130.661089 
+L 199.844921 129.028824 
+L 200.006032 130.661089 
+L 200.167144 129.028824 
+L 200.328255 130.661089 
+L 200.489367 129.028824 
+L 200.81159 129.028824 
+L 201.133813 130.661089 
+L 201.294924 129.028824 
+L 204.356043 129.028824 
+L 204.678266 130.661089 
+L 205.000489 129.028824 
+L 207.578273 129.028824 
+L 207.739385 130.661089 
+L 207.900496 129.028824 
+L 209.511612 129.028824 
+L 209.672723 130.661089 
+L 209.994946 130.661089 
+L 210.156058 129.028824 
+L 210.317169 129.028824 
+L 210.478281 130.661089 
+L 210.639392 129.028824 
+L 211.44495 129.028824 
+L 212.411619 130.661089 
+L 213.861622 130.661089 
+L 214.022734 129.028824 
+L 214.828292 129.028824 
+L 215.472738 130.661089 
+L 215.633849 129.028824 
+L 216.278295 130.661089 
+L 216.922741 129.028824 
+L 217.88941 129.028824 
+L 218.694968 130.661089 
+L 218.856079 129.028824 
+L 219.017191 129.028824 
+L 219.661637 130.661089 
+L 219.822748 129.028824 
+L 220.789417 129.028824 
+L 220.950529 130.661089 
+L 221.11164 129.028824 
+L 222.883867 129.028824 
+L 223.044979 130.661089 
+L 223.528313 130.661089 
+L 224.333871 129.028824 
+L 224.656094 130.661089 
+L 225.139428 129.028824 
+L 225.783874 129.028824 
+L 225.944986 130.661089 
+L 226.106097 130.661089 
+L 226.267209 129.028824 
+L 228.039436 129.028824 
+L 228.361659 130.661089 
+L 228.52277 130.661089 
+L 228.683882 129.028824 
+L 230.61722 129.028824 
+L 230.778331 130.661089 
+L 231.261666 130.661089 
+L 231.422777 129.028824 
+L 232.067223 129.028824 
+L 232.550558 130.661089 
+L 232.711669 129.028824 
+L 234.000562 129.028824 
+L 234.322785 130.661089 
+L 235.611677 130.661089 
+L 235.772788 129.028824 
+L 236.095011 129.028824 
+L 236.256123 130.661089 
+L 236.417234 129.028824 
+L 237.867238 129.028824 
+L 238.028349 130.661089 
+L 239.15613 129.028824 
+L 239.800576 129.028824 
+L 239.961687 130.661089 
+L 240.122799 129.028824 
+L 240.28391 130.661089 
+L 240.445022 130.661089 
+L 240.606134 129.028824 
+L 241.895026 129.028824 
+L 242.37836 130.661089 
+L 242.700583 129.028824 
+L 242.861695 129.028824 
+L 243.828364 130.661089 
+L 243.989475 129.028824 
+L 244.795033 129.028824 
+L 245.117256 130.661089 
+L 246.406148 130.661089 
+L 247.533929 129.028824 
+L 247.69504 130.661089 
+L 248.500598 129.028824 
+L 249.306155 129.028824 
+L 249.628378 130.661089 
+L 250.111713 129.028824 
+L 251.400605 129.028824 
+L 252.528385 130.661089 
+L 253.01172 129.028824 
+L 253.978389 129.028824 
+L 254.622835 130.661089 
+L 254.783947 129.028824 
+L 254.945058 130.661089 
+L 255.428393 130.661089 
+L 255.589504 129.028824 
+L 256.556173 129.028824 
+L 256.717285 130.661089 
+L 257.361731 130.661089 
+L 257.522842 129.028824 
+L 260.42285 129.028824 
+L 260.583961 130.661089 
+L 260.906184 129.028824 
+L 261.228407 129.028824 
+L 262.195076 130.661089 
+L 262.839522 129.028824 
+L 264.77286 129.028824 
+L 264.933972 130.661089 
+L 265.095083 130.661089 
+L 265.256195 129.028824 
+L 265.900641 129.028824 
+L 267.028422 130.661089 
+L 267.995091 129.028824 
+L 269.928429 129.028824 
+L 270.08954 130.661089 
+L 270.250652 129.028824 
+L 270.733986 129.028824 
+L 271.539544 130.661089 
+L 271.861767 129.028824 
+L 272.18399 130.661089 
+L 273.311771 129.028824 
+L 273.472882 130.661089 
+L 274.27844 130.661089 
+L 274.922886 129.028824 
+L 276.695112 129.028824 
+L 277.661781 130.661089 
+L 277.984004 129.028824 
+L 279.111785 130.661089 
+L 279.272897 130.661089 
+L 279.434008 129.028824 
+L 279.917343 130.661089 
+L 281.528458 130.661089 
+L 283.94513 129.028824 
+L 286.522915 130.661089 
+L 287.006249 130.661089 
+L 288.617364 129.028824 
+L 290.550702 129.028824 
+L 290.872925 130.661089 
+L 291.195148 130.661089 
+L 292.484041 129.028824 
+L 292.645152 130.661089 
+L 293.611821 130.661089 
+L 296.028494 129.028824 
+L 296.995163 130.661089 
+L 298.445167 129.028824 
+L 298.76739 130.661089 
+L 300.378505 130.661089 
+L 300.861839 129.028824 
+L 305.050739 129.028824 
+L 305.695185 130.661089 
+L 305.856296 129.028824 
+L 307.789634 130.661089 
+L 307.950746 129.028824 
+L 308.111857 130.661089 
+L 308.43408 130.661089 
+L 308.595192 129.028824 
+L 310.52853 129.028824 
+L 311.172976 130.661089 
+L 311.495199 129.028824 
+L 314.878541 129.028824 
+L 315.039652 130.661089 
+L 315.522987 130.661089 
+L 315.684098 129.028824 
+L 316.006321 129.028824 
+L 316.489656 130.661089 
+L 317.134102 129.028824 
+L 317.295213 130.661089 
+L 317.617437 129.028824 
+L 319.228552 129.028824 
+L 319.389663 130.661089 
+L 319.550775 129.028824 
+L 319.711886 130.661089 
+L 320.195221 130.661089 
+L 320.839667 129.028824 
+L 321.806336 129.028824 
+L 322.128559 130.661089 
+L 322.611893 129.028824 
+L 323.256339 127.99011 
+L 586.351439 127.99011 
+L 586.512551 126.330865 
+L 586.834774 126.330865 
+L 586.995885 125.319131 
+L 589.57367 125.319131 
+L 589.734781 122.648152 
+L 589.895893 122.648152 
+L 590.379227 117.306194 
+L 591.345896 117.306194 
+L 591.507008 115.539031 
+L 591.668119 115.539031 
+L 591.829231 114.635215 
+L 592.151454 114.635215 
+L 592.312565 112.841073 
+L 592.473677 112.841073 
+L 592.634788 111.964236 
+L 597.951468 111.964236 
+L 598.11258 109.293257 
+L 599.24036 109.293257 
+L 599.401472 103.9513 
+L 599.562583 90.596405 
+L 599.723695 90.596405 
+L 600.045918 79.912489 
+L 600.368141 85.254447 
+L 600.690364 98.609342 
+L 600.851476 95.938363 
+L 601.657033 95.938363 
+L 601.818145 93.267384 
+L 601.979256 93.267384 
+L 602.301479 85.254447 
+L 602.462591 90.596405 
+L 603.268148 77.241511 
+L 603.42926 81.81455 
+L 603.590371 74.570532 
+L 603.751483 74.570532 
+L 604.073706 101.280321 
+L 604.234817 98.609342 
+L 604.718152 98.609342 
+L 604.879263 106.622279 
+L 605.040375 101.280321 
+L 605.201486 114.635215 
+L 605.523709 106.622279 
+L 605.684821 103.9513 
+L 606.007044 103.9513 
+L 606.168155 108.460229 
+L 606.329267 101.280321 
+L 606.490379 82.583468 
+L 606.65149 116.39383 
+L 606.812602 106.622279 
+L 607.134825 106.622279 
+L 607.295936 107.445156 
+L 607.457048 111.964236 
+L 607.618159 110.143114 
+L 607.779271 98.609342 
+L 608.101494 98.609342 
+L 608.262605 102.230445 
+L 608.423717 133.332068 
+L 608.584828 134.424741 
+L 608.907051 144.015983 
+L 609.390386 144.015983 
+L 609.551497 133.332068 
+L 609.87372 133.332068 
+L 610.034832 138.674025 
+L 610.195943 138.674025 
+L 610.357055 122.648152 
+L 610.679278 122.648152 
+L 610.840389 118.23699 
+L 611.001501 117.306194 
+L 611.162612 101.280321 
+L 611.484835 114.635215 
+L 611.645947 111.964236 
+L 613.901508 111.964236 
+L 614.06262 107.445156 
+L 614.223731 111.010315 
+L 614.384843 122.648152 
+L 614.707066 125.319131 
+L 615.029289 125.319131 
+L 615.1904 133.332068 
+L 615.673735 133.332068 
+L 615.834846 173.396751 
+L 615.995958 146.686962 
+L 616.157069 138.674025 
+L 616.318181 144.015983 
+L 616.640404 144.015983 
+L 616.801515 141.345004 
+L 616.962627 144.015983 
+L 617.445961 119.977173 
+L 617.607073 125.319131 
+L 617.768184 114.635215 
+L 617.929296 114.635215 
+L 618.090407 119.977173 
+L 618.251519 136.003046 
+L 618.734853 136.003046 
+L 618.895965 133.875659 
+L 619.057076 127.99011 
+L 619.218188 111.964236 
+L 619.3793 114.190052 
+L 619.540411 106.622279 
+L 619.862634 106.622279 
+L 620.023746 114.635215 
+L 620.184857 136.003046 
+L 620.668192 136.003046 
+L 620.829303 133.332068 
+L 621.312638 157.370878 
+L 621.473749 127.99011 
+L 621.634861 126.149659 
+L 621.795972 141.345004 
+L 621.957084 106.622279 
+L 622.118195 107.445156 
+L 622.279307 109.293257 
+L 622.440418 109.293257 
+L 622.60153 101.280321 
+L 622.762641 114.635215 
+L 622.923753 117.306194 
+L 623.084864 98.609342 
+L 623.245976 101.280321 
+L 623.407087 122.283928 
+L 623.568199 103.9513 
+L 624.051533 103.9513 
+L 624.212645 197.435561 
+L 624.373756 194.764582 
+L 624.534868 194.764582 
+L 624.695979 200.10654 
+L 624.857091 200.10654 
+L 625.018202 218.803393 
+L 625.179314 224.14535 
+L 625.340425 216.132414 
+L 625.501537 250.436956 
+L 625.662649 240.171224 
+L 625.82376 216.132414 
+L 625.984872 216.132414 
+L 626.145983 208.119477 
+L 626.307095 208.119477 
+L 626.468206 210.790456 
+L 626.629318 210.790456 
+L 626.790429 205.448498 
+L 626.951541 218.803393 
+L 627.112652 133.332068 
+L 627.595987 74.570532 
+L 627.91821 55.873679 
+L 628.079321 58.544658 
+L 628.240433 112.841073 
+L 628.401544 106.622279 
+L 628.723767 141.345004 
+L 628.884879 138.674025 
+L 629.04599 141.345004 
+L 629.368213 141.345004 
+L 629.690436 162.634277 
+L 629.851548 119.977173 
+L 630.334882 82.583468 
+L 630.495994 98.609342 
+L 630.657105 90.596405 
+L 630.818217 58.544658 
+L 631.14044 58.544658 
+L 631.462663 63.886616 
+L 631.623774 61.215637 
+L 631.945997 61.215637 
+L 632.107109 69.228574 
+L 632.268221 58.881903 
+L 632.429332 143.271062 
+L 632.590444 154.699899 
+L 632.751555 26.492911 
+L 632.912667 26.492911 
+L 632.912667 26.492911 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #257de0; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 57.422344 114.996298 
+L 632.912667 114.996298 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke-dasharray: 12,6; stroke-dashoffset: 0; stroke: #f47230; stroke-width: 2"/>
+   </g>
+   <g id="line2d_27">
+    <path d="M 598.595914 292.255313 
+L 598.595914 25.157422 
+" clip-path="url(#p61978f0ac2)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 57.422344 292.255313 
+L 57.422344 25.157422 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 57.422344 292.255313 
+L 632.912667 292.255313 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="598.595914" y="20.324334" transform="rotate(-0 598.595914 20.324334)"> kickoff</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="580.929224" y="141.319131" transform="rotate(-0 580.929224 141.319131)">1h before kickoff: 62.5%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="57.422344" y="19.157422" transform="rotate(-0 57.422344 19.157422)">CLE at NO - Week 9, Sun Nov 8, 2026, kickoff 1:00 PM ET  (result: NO won 23-22)</text>
+   </g>
+   <g id="line2d_28">
+    <defs>
+     <path id="m04a23540ee" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #ffffff; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#p61978f0ac2)">
+     <use xlink:href="#m04a23540ee" x="588.929224" y="125.319131" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_29">
+     <path d="M 65.522344 251.841797 
+L 74.522344 251.841797 
+L 83.522344 251.841797 
+" style="fill: none; stroke: #257de0; stroke-width: 1.6; stroke-linecap: square"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="90.722344" y="254.991797" transform="rotate(-0 90.722344 254.991797)">Kalshi: chance NO wins</text>
+    </g>
+    <g id="line2d_30">
+     <path d="M 65.522344 265.3425 
+L 74.522344 265.3425 
+L 83.522344 265.3425 
+" style="fill: none; stroke-dasharray: 12,6; stroke-dashoffset: 0; stroke: #f47230; stroke-width: 2"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="90.722344" y="268.4925" transform="rotate(-0 90.722344 268.4925)">Vegas closing line: 66.4%</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 65.522344 281.993203 
+L 83.522344 281.993203 
+L 83.522344 275.693203 
+L 65.522344 275.693203 
+z
+" style="fill: #f2f2f2"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="90.722344" y="281.993203" transform="rotate(-0 90.722344 281.993203)">Game in progress</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p61978f0ac2">
+   <rect x="57.422344" y="25.157422" width="575.490323" height="267.097891"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Biggest 1h disagreement: CLE at NO (week 9). Kalshi gave NO 62.5% an hour before kickoff, Vegas 66.4%; NO won 23-22. Blue line = Kalshi implied chance NO wins (home/(home+away) YES mid each minute, last trade price if no quote); dashed orange = Vegas closing line (multiplicative devig); vertical line = kickoff; dot = the price used for the 1h forecast.</figcaption></figure>
+<p class="note">Method: Kalshi price = last 1-minute bar ending at or before the horizon (never a later one). Full methods and caveats: <code>reports/calibration_report.md</code>; data checks: <code>reports/dq_report.md</code>.</p>
+</body></html>

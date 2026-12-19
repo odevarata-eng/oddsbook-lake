@@ -34,9 +34,9 @@ def test_cli_has_subcommand(cmd):
     assert args.command == cmd
 
 
-def test_stub_subcommand_exits_nonzero(capsys):
-    assert cli.main(["report"]) == 2
-    assert "not implemented" in capsys.readouterr().err
+def test_demo_week_defaults_to_14():
+    assert cli.build_parser().parse_args(["demo"]).week == 14
+    assert cli.build_parser().parse_args(["demo", "--week", "3"]).week == 3
 
 
 def test_ingest_without_source_exits_nonzero(capsys):

@@ -8,12 +8,6 @@ from collections.abc import Sequence
 
 CLEAN_TABLES = ("markets", "minute_bars", "trades", "games")
 
-STUBS: dict[str, str] = {
-    "report": "Build the Kalshi-vs-Vegas calibration report.",
-    "demo": "Run the pipeline end-to-end on bundled fixtures.",
-    "all": "Run ingest, clean, match, check and report in order.",
-}
-
 
 def _positive_int(text: str) -> int:
     n = int(text)
@@ -85,8 +79,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     chk.add_argument("--out", default="reports/dq_report.md", help="Report path.")
 
-    for name, help_text in STUBS.items():
-        sub.add_parser(name, help=f"{help_text} (not implemented yet)")
+    rep = sub.add_parser(
+        "report",
+        parents=[common],
+        help="Kalshi-vs-Vegas game_probs + calibration_report.md + demo_report.html.",
+    )
+    rep.add_argument("--out-dir", default="reports", help="Directory for the reports.")
+
+    demo = sub.add_parser(
+        "demo",
+        parents=[common],
+        help="End-to-end on one real week (ingests it if missing) + a week summary.",
+    )
+    demo.add_argument("--week", type=_positive_int, default=14, help="Demo week (default 14).")
+    sub.add_parser(
+        "all",
+        parents=[common],
+        help="Ingest (config weeks), clean, match, check and report in order.",
+    )
     return parser
 
 
@@ -130,7 +140,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         from oddsbook.config import load_config
 
         return run_check(load_config(args.config), args.out)
-    print(f"oddsbook {args.command}: not implemented yet.", file=sys.stderr)
+    if args.command == "report":
+        from oddsbook.config import load_config
+        from oddsbook.report import run_report
+
+        return run_report(load_config(args.config), args.out_dir)
+    if args.command == "demo":
+        from oddsbook.config import load_config
+        from oddsbook.pipeline import run_demo
+
+        return run_demo(load_config(args.config), args.week)
+    if args.command == "all":
+        from oddsbook.config import load_config
+        from oddsbook.pipeline import run_all
+
+        return run_all(load_config(args.config))
+    print(f"oddsbook {args.command}: unknown command.", file=sys.stderr)
     return 2
 
 
